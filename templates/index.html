@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShieldFlow | Security Overview</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="browser-frame">
+        <div class="browser-bar">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <div class="browser-title">ShieldFlow / Security Overview</div>
+            <span class="demo-tag">DEMO</span>
+        </div>
+
+        <div class="app-layout">
+            <aside class="sidebar">
+                <div class="brand">SHIELDFLOW</div>
+                <p class="side-label">WORKSPACE</p>
+                <a class="nav-link active" href="/">Overview</a>
+                <a class="nav-link" href="#events">Security events</a>
+                <a class="nav-link" href="#actions">Action queue</a>
+                <a class="nav-link" href="#footer">Reports</a>
+                <div class="sidebar-bottom">
+                    <span class="status-dot"></span>
+                    Prototype mode
+                </div>
+            </aside>
+
+            <main class="main-content">
+                <header class="page-heading">
+                    <div>
+                        <p class="eyebrow">SECURITY MANAGEMENT</p>
+                        <h1>Security overview</h1>
+                        <p class="subtitle">Understand your website's security events and next steps.</p>
+                    </div>
+                    <span class="sample-label">ILLUSTRATIVE SAMPLE DATA</span>
+                </header>
+
+                <section class="stats-grid" aria-label="Security summary">
+                    <article class="stat-card">
+                        <p>HIGH RISK</p>
+                        <strong class="red">{{ high_risk }}</strong>
+                        <span>Events requiring attention</span>
+                    </article>
+                    <article class="stat-card">
+                        <p>MEDIUM RISK</p>
+                        <strong class="gold">{{ medium_risk }}</strong>
+                        <span>Events to review</span>
+                    </article>
+                    <article class="stat-card">
+                        <p>OPEN ACTIONS</p>
+                        <strong>{{ open_actions }}</strong>
+                        <span>Recommended follow-ups</span>
+                    </article>
+                </section>
+
+                <section id="events" class="section">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">MONITORING</p>
+                            <h2>Security events</h2>
+                        </div>
+                        <span class="event-count">{{ events|length }} sample events</span>
+                    </div>
+
+                    <div class="event-grid">
+                        {% for event in events %}
+                        <article class="event-card">
+                            <div class="event-topline">
+                                <span class="event-type">{{ event.type }}</span>
+                                <span class="severity {{ event.severity|lower }}">{{ event.severity }}</span>
+                            </div>
+                            <h3>{{ event.description }}</h3>
+                            <p class="endpoint">Endpoint: <code>{{ event.endpoint }}</code></p>
+                            <div class="recommendation">
+                                <span>RECOMMENDED ACTION</span>
+                                <p>{{ event.recommendation }}</p>
+                            </div>
+                        </article>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <section id="actions" class="action-panel">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">NEXT STEPS</p>
+                            <h2>Owner action queue</h2>
+                        </div>
+                        <span class="event-count">Prioritized guidance</span>
+                    </div>
+                    <ol class="action-list">
+                        {% for action in actions %}
+                        <li><span class="check-icon">✓</span>{{ action }}</li>
+                        {% endfor %}
+                    </ol>
+                </section>
+
+                <footer id="footer">
+                    ShieldFlow prototype · Sample data only · No live attack detection is connected.
+                </footer>
+            </main>
+        </div>
+    </div>
+</body>
+</html>
